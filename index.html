@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The site is a light drawing-sheet design. Lock it against forced
+         browser darkening (Chrome Auto Dark, Dark Reader). -->
+    <meta name="color-scheme" content="only light" />
+    <meta name="darkreader-lock" />
+    <!-- Adaptive favicon: LIGHT MODE emblem on light browser chrome, DARK MODE
+         emblem on dark (brand rule). PNG fallback = dark emblem (Safari). -->
+    <link rel="icon" type="image/svg+xml" href="/xcase-motion-website-v2/favicon.svg" />
+    <link rel="icon" type="image/png" href="/xcase-motion-website-v2/favicon.png" />
+    <link rel="apple-touch-icon" href="/xcase-motion-website-v2/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="XCASE Protection. Custom flight cases and CNC foam inserts engineered around your cargo. ±0.2 mm tolerance, made in Europe."
+    />
+    <title>XCASE Protection — Engineered around your cargo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/xcase-motion-website-v2/assets/index--xxZNsph.js"></script>
+    <link rel="stylesheet" crossorigin href="/xcase-motion-website-v2/assets/index-S9Ojz3W1.css">
+  </head>
+  <body>
+    <video
+      id="bgv"
+      class="bg-video"
+      src="/xcase-motion-website-v2/bg.mp4"
+      poster="/xcase-motion-website-v2/img/hero-case.png"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="bg-wash" aria-hidden="true"></div>
+    <div class="technical-layer" aria-hidden="true">
+      <span class="cross technical-layer__cross technical-layer__cross--tl"></span>
+      <span class="cross technical-layer__cross technical-layer__cross--tr"></span>
+      <span class="cross technical-layer__cross technical-layer__cross--bl"></span>
+      <span class="cross technical-layer__cross technical-layer__cross--br"></span>
+    </div>
+    <div class="mobile-poster" aria-hidden="true"></div>
+    <div id="root"></div>
+    <div class="custom-cursor" aria-hidden="true">
+      <span class="cross"></span>
+    </div>
+  </body>
+</html>
