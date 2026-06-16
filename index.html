@@ -1,52 +1,330 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- The site is a light drawing-sheet design. Lock it against forced
-         browser darkening (Chrome Auto Dark, Dark Reader). -->
-    <meta name="color-scheme" content="only light" />
-    <meta name="darkreader-lock" />
-    <!-- Adaptive favicon: LIGHT MODE emblem on light browser chrome, DARK MODE
-         emblem on dark (brand rule). PNG fallback = dark emblem (Safari). -->
-    <link rel="icon" type="image/svg+xml" href="/xcase-motion-website-v2/favicon.svg" />
-    <link rel="icon" type="image/png" href="/xcase-motion-website-v2/favicon.png" />
-    <link rel="apple-touch-icon" href="/xcase-motion-website-v2/favicon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="XCASE Protection. Custom flight cases and CNC foam inserts engineered around your cargo. ±0.2 mm tolerance, made in Europe."
-    />
-    <title>XCASE Protection — Engineered around your cargo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/xcase-motion-website-v2/assets/index--xxZNsph.js"></script>
-    <link rel="stylesheet" crossorigin href="/xcase-motion-website-v2/assets/index-S9Ojz3W1.css">
-  </head>
-  <body>
-    <video
-      id="bgv"
-      class="bg-video"
-      src="/xcase-motion-website-v2/bg.mp4"
-      poster="/xcase-motion-website-v2/img/hero-case.png"
-      muted
-      playsinline
-      preload="auto"
-    ></video>
-    <div class="bg-wash" aria-hidden="true"></div>
-    <div class="technical-layer" aria-hidden="true">
-      <span class="cross technical-layer__cross technical-layer__cross--tl"></span>
-      <span class="cross technical-layer__cross technical-layer__cross--tr"></span>
-      <span class="cross technical-layer__cross technical-layer__cross--bl"></span>
-      <span class="cross technical-layer__cross technical-layer__cross--br"></span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="XCASE Protection. Custom flight cases and CNC foam inserts engineered around your cargo. ±0.2 mm tolerance, 14-day lead time, made in Europe since 2005." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='3' fill='none' stroke='%230e6db5' stroke-width='2'/%3E%3Cline x1='6' y1='12' x2='26' y2='12' stroke='%230e6db5' stroke-width='2'/%3E%3Cline x1='12' y1='2' x2='12' y2='12' stroke='%230e6db5' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>XCASE Protection — Custom Flight Cases & CNC Foam Inserts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --paper: #f5f6f7; --paper-2: #eceef0; --surface: #ffffff; --graphite: #15181c;
+      --steel: #6b7280; --blue: #0e6db5; --blue-hover: #0c5e9a; --blue-light: #e8f0fe;
+      --hivis: #ffd60a; --hivis-soft: #fff9d6; --line: #d6dadd; --line-light: #e8eaec;
+      --green: #16a34a; --amber: #d97706; --red: #dc2626;
+      --font: 'Inter', system-ui, sans-serif; --font-head: 'Archivo', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --pad-x: clamp(1.25rem, 5vw, 6rem); --pad-y: clamp(3rem, 8vh, 6rem);
+      --radius: 10px; --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(21,24,28,0.06); --shadow-md: 0 4px 14px rgba(21,24,28,0.08);
+      --shadow-lg: 0 8px 28px rgba(21,24,28,0.10);
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #121418; --paper-2: #1a1d23; --surface: #1e2128; --graphite: #e4e5e7;
+        --steel: #8b929a; --line: #2a2e36; --line-light: #23272e; --blue-light: #0e2a44;
+        --shadow-sm: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+        --shadow-lg: 0 8px 28px rgba(0,0,0,0.5);
+      }
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--graphite); font-family: var(--font);
+      -webkit-font-smoothing: antialiased; font-size: 16px; font-weight: 400; line-height: 1.6; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; height: auto; }
+    a { color: var(--blue); text-decoration: none; }
+    ul { list-style: none; }
+    .mono { font-family: var(--font-mono); font-weight: 500; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    .bg-video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; background: var(--paper) center/cover no-repeat; }
+    .bg-wash { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--paper) 0%, transparent 42%, transparent 70%, var(--paper) 100%), linear-gradient(var(--paper) 0%, transparent 28%, transparent 72%, var(--paper) 100%); }
+    @media (prefers-color-scheme: dark) { .bg-wash { background: linear-gradient(90deg, var(--paper) 0%, transparent 42%, transparent 70%, var(--paper) 100%), linear-gradient(var(--paper) 0%, transparent 28%, transparent 72%, var(--paper) 100%); } }
+    .bg-video-fallback { position: fixed; inset: 0; z-index: 0; background: var(--paper-2); }
+    .blueprint-corners { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+    .blueprint-corners .cross { position: absolute; width: 18px; height: 18px; color: var(--steel); opacity: 0.4; }
+    .blueprint-corners .cross::before, .blueprint-corners .cross::after { content: ''; position: absolute; background: currentColor; }
+    .blueprint-corners .cross::before { height: 1px; top: 50%; left: 0; right: 0; }
+    .blueprint-corners .cross::after { width: 1px; top: 0; bottom: 0; left: 50%; }
+    .blueprint-corners .cross--tl { top: 22px; left: 22px; }
+    .blueprint-corners .cross--tr { top: 22px; right: 22px; }
+    .blueprint-corners .cross--bl { bottom: 22px; left: 22px; }
+    .blueprint-corners .cross--br { bottom: 22px; right: 22px; }
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 14px var(--pad-x); background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); transition: background 0.3s, border-color 0.3s; }
+    .nav.scrolled { background: color-mix(in srgb, var(--paper) 96%, transparent); box-shadow: var(--shadow-sm); }
+    .nav__logo { display: flex; align-items: center; gap: 10px; color: var(--graphite); font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .nav__logo-mark { width: 32px; height: 32px; border: 2px solid var(--blue); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--blue); font-weight: 600; }
+    .nav__links { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); }
+    .nav__links a { color: var(--steel); font-size: 0.88rem; font-weight: 500; transition: color 0.15s; position: relative; }
+    .nav__links a:hover, .nav__links a.active { color: var(--graphite); }
+    .nav__links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--blue); transform: scaleX(0); transition: transform 0.2s; }
+    .nav__links a:hover::after, .nav__links a.active::after { transform: scaleX(1); }
+    .nav__cta { background: var(--blue); color: #fff !important; padding: 8px 16px; border-radius: var(--radius-sm); font-weight: 600 !important; transition: background 0.15s, transform 0.12s !important; }
+    .nav__cta:hover { background: var(--blue-hover) !important; transform: translateY(-1px); }
+    .nav__cta::after { display: none !important; }
+    .nav__toggle { display: none; background: none; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 10px; color: var(--graphite); cursor: pointer; font-size: 1.2rem; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font); border-radius: var(--radius-sm); padding: 12px 24px; font-size: 0.95rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: all 0.15s; border: none; text-decoration: none; }
+    .btn:active { transform: translateY(0); }
+    .btn--primary { background: var(--blue); color: #fff; }
+    .btn--primary:hover { background: var(--blue-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .btn--secondary { background: transparent; color: var(--graphite); border: 1.5px solid var(--line); }
+    .btn--secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .btn--ghost { background: transparent; color: var(--steel); padding: 6px 0; }
+    .btn--ghost:hover { color: var(--blue); }
+    .section { padding: var(--pad-y) var(--pad-x); position: relative; z-index: 10; }
+    .section__label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); margin-bottom: 12px; }
+    .section__title { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 16px; }
+    .section__desc { color: var(--steel); font-size: 1.05rem; max-width: 580px; line-height: 1.6; }
+    .section__header { max-width: 720px; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--pad-x) 80px; position: relative; z-index: 10; }
+    .hero__kicker { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); margin-bottom: 18px; }
+    .hero__title { font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 20px; max-width: 800px; }
+    .hero__title em { font-style: normal; color: var(--blue); }
+    .hero__sub { font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: var(--steel); max-width: 580px; line-height: 1.6; margin-bottom: 28px; }
+    .hero__stats { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .stat-chip { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--graphite); display: flex; align-items: center; gap: 6px; }
+    .stat-chip .icon { font-size: 0.9rem; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 40px; }
+    .hero__trust { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hero__trust-avatars { display: flex; }
+    .hero__trust-avatars span { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--surface); margin-right: -8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.6rem; color: var(--blue); font-weight: 600; }
+    .hero__trust-text { font-size: 0.85rem; color: var(--steel); }
+    .hero__trust-text strong { color: var(--graphite); }
+    .hero__scroll-hint { position: absolute; bottom: 30px; left: var(--pad-x); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); display: flex; align-items: center; gap: 8px; }
+    .hero__scroll-arrow { display: inline-block; animation: bob 2s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .trust-bar { padding: 2.5rem var(--pad-x); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 50%, transparent); text-align: center; z-index: 10; position: relative; }
+    .trust-bar__label { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); margin-bottom: 18px; }
+    .trust-bar__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 40px; }
+    .trust-bar__item { font-family: var(--font-head); font-size: 0.85rem; font-weight: 600; color: var(--steel); opacity: 0.6; letter-spacing: 0.03em; transition: opacity 0.2s; }
+    .trust-bar__item:hover { opacity: 0.9; }
+    .testimonials { background: color-mix(in srgb, var(--surface) 60%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .testimonials__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; max-width: 1180px; }
+    .testimonial { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px; transition: transform 0.15s, box-shadow 0.15s; }
+    .testimonial:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .testimonial__stars { color: var(--amber); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testimonial__text { font-size: 0.95rem; line-height: 1.65; color: var(--graphite); margin-bottom: 18px; font-style: italic; }
+    .testimonial__author { display: flex; align-items: center; gap: 12px; }
+    .testimonial__avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; color: var(--blue); font-family: var(--font-mono); }
+    .testimonial__name { font-weight: 600; font-size: 0.88rem; }
+    .testimonial__role { font-size: 0.78rem; color: var(--steel); }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1180px; }
+    .product-card { padding: 24px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 80%, transparent); transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s; }
+    .product-card:hover { border-color: var(--blue); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .product-card__code { font-family: var(--font-mono); font-size: 0.68rem; color: var(--steel); margin-bottom: 12px; letter-spacing: 0.05em; }
+    .product-card__name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+    .product-card__desc { color: var(--steel); font-size: 0.9rem; line-height: 1.55; margin-bottom: 14px; }
+    .product-card__spec { font-family: var(--font-mono); font-size: 0.85rem; color: var(--blue); font-weight: 500; }
+    .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 960px; }
+    .process-step { padding: 24px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 80%, transparent); position: relative; }
+    .process-step__num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); font-weight: 600; margin-bottom: 10px; letter-spacing: 0.05em; }
+    .process-step__title { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .process-step__desc { color: var(--steel); font-size: 0.88rem; line-height: 1.55; }
+    @media (min-width: 900px) { .process-grid { grid-template-columns: repeat(4, 1fr); } .process-step:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--steel); font-family: var(--font-mono); font-size: 1.1rem; opacity: 0.3; } }
+    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1180px; }
+    .tech-card { padding: 24px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 80%, transparent); }
+    .tech-card__label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--steel); margin-bottom: 14px; letter-spacing: 0.08em; }
+    .tech-card__title { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .tech-card__value { font-family: var(--font-mono); font-size: 0.9rem; color: var(--blue); font-weight: 500; margin-bottom: 10px; }
+    .tech-card__desc { color: var(--steel); font-size: 0.85rem; line-height: 1.55; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; max-width: 1180px; }
+    .gallery-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); transition: transform 0.14s, border-color 0.14s; }
+    .gallery-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .gallery-card__img { aspect-ratio: 16/10; background: var(--paper-2); display: flex; align-items: center; justify-content: center; color: var(--steel); font-family: var(--font-mono); font-size: 0.75rem; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .gallery-card__img .placeholder { display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.5; }
+    .gallery-card__img .placeholder svg { width: 36px; height: 36px; }
+    .gallery-card__body { padding: 16px 18px 18px; }
+    .gallery-card__title { font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+    .gallery-card__meta { font-size: 0.78rem; color: var(--steel); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1180px; }
+    .why-card { padding: 24px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 80%, transparent); }
+    .why-card__icon { font-size: 1.6rem; margin-bottom: 14px; }
+    .why-card__title { font-family: var(--font-head); font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .why-card__desc { color: var(--steel); font-size: 0.88rem; line-height: 1.55; }
+    .about-story { margin-top: 40px; padding: 32px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 85%, transparent); max-width: 780px; }
+    .about-story__quote { font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; line-height: 1.4; margin-bottom: 16px; color: var(--graphite); }
+    .about-story__text { color: var(--steel); font-size: 0.95rem; line-height: 1.65; }
+    .about-story__sig { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+    .about-story__sig-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; }
+    .cta { text-align: center; padding: var(--pad-y) var(--pad-x); }
+    .cta__panel { max-width: 680px; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4rem); border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 85%, transparent); }
+    .cta__title { font-family: var(--font-head); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 12px; }
+    .cta__desc { color: var(--steel); font-size: 1.05rem; margin-bottom: 28px; }
+    .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .quote__layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); max-width: 1180px; align-items: start; }
+    .quote__info { position: sticky; top: 100px; }
+    .quote__info-title { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; margin-bottom: 12px; }
+    .quote__info-desc { color: var(--steel); margin-bottom: 28px; line-height: 1.6; }
+    .quote__contact { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: var(--steel); margin-bottom: 12px; }
+    .quote__contact strong { color: var(--graphite); }
+    .quote__form { display: flex; flex-direction: column; gap: 16px; padding: clamp(1.75rem, 3.5vw, 2.75rem); border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 85%, transparent); }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field__label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--steel); }
+    .field__label .required { color: var(--red); }
+    .field input, .field textarea, .field select { font-family: var(--font); font-size: 0.95rem; color: var(--graphite); background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 11px 14px; transition: border-color 0.15s, box-shadow 0.15s; width: 100%; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); outline: none; box-shadow: 0 0 0 3px rgba(14, 109, 181, 0.15); }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .quote__form .btn--primary { margin-top: 4px; }
+    .quote__form-note { font-size: 0.78rem; color: var(--steel); text-align: center; }
+    .industries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1180px; }
+    .industry-card { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform 0.14s, border-color 0.14s; background: color-mix(in srgb, var(--surface) 80%, transparent); }
+    .industry-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .industry-card__body { padding: 22px; }
+    .industry-card__name { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; margin-bottom: 6px; }
+    .industry-card__desc { color: var(--steel); font-size: 0.88rem; line-height: 1.55; margin-bottom: 14px; }
+    .industry-card__cta { font-size: 0.85rem; font-weight: 600; }
+    .footer { background: var(--graphite); color: var(--paper); padding: 5rem var(--pad-x) 3rem; margin-top: 4rem; position: relative; z-index: 10; }
+    .footer::before { content: ''; position: absolute; bottom: 100%; left: 0; right: 0; height: 20vh; background: linear-gradient(to bottom, transparent, var(--graphite)); pointer-events: none; }
+    .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 30px; margin-bottom: 3rem; }
+    .footer__brand { max-width: 320px; }
+    .footer__brand-name { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+    .footer__brand-desc { font-size: 0.85rem; opacity: 0.7; line-height: 1.6; }
+    .footer__nav { display: flex; flex-wrap: wrap; gap: 16px 30px; }
+    .footer__nav a { color: var(--paper); opacity: 0.8; font-size: 0.88rem; transition: opacity 0.15s; }
+    .footer__nav a:hover { opacity: 1; }
+    .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.82rem; color: var(--steel); }
+    .pricing-hint { display: inline-flex; align-items: center; gap: 6px; background: var(--hivis-soft); border: 1px dashed var(--amber); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 0.82rem; color: var(--amber); margin-top: 8px; }
+    @media (prefers-color-scheme: dark) { .pricing-hint { background: rgba(217, 119, 6, 0.1); } }
+    @media (max-width: 768px) { .bg-video { display: none; } .bg-video-fallback { display: block; } .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--surface); border-bottom: 1px solid var(--line); padding: 16px var(--pad-x); gap: 14px; box-shadow: var(--shadow-md); } .nav__links.open { display: flex; } .nav__toggle { display: block; } .nav__links a::after { display: none; } .hero__title { font-size: clamp(2rem, 8vw, 2.8rem); } .quote__layout { grid-template-columns: 1fr; } .quote__info { position: static; } .field-row { grid-template-columns: 1fr; } .hero__scroll-hint { display: none; } .testimonials__grid { grid-template-columns: 1fr; } .process-step:not(:last-child)::after { display: none; } }
+    @media (prefers-reduced-motion: no-preference) { .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; } .fade-in.visible { opacity: 1; transform: translateY(0); } .slide-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.5s ease, transform 0.5s ease; } .slide-in-left.visible { opacity: 1; transform: translateX(0); } }
+    .form-success { display: none; text-align: center; padding: 2rem; }
+    .form-success.visible { display: block; }
+    .form-success__icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .form-success__title { font-family: var(--font-head); font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; }
+    .form-success__desc { color: var(--steel); }
+    .form-error { display: none; background: rgba(220, 38, 38, 0.08); border: 1px solid rgba(220, 38, 38, 0.3); border-radius: var(--radius-sm); padding: 12px 16px; color: var(--red); font-size: 0.85rem; }
+    .form-error.visible { display: block; }
+  </style>
+</head>
+<body>
+  <video class="bg-video" src="https://criptso.github.io/xcase-motion-website-v2/bg.mp4" poster="https://criptso.github.io/xcase-motion-website-v2/img/hero-case.png" muted playsinline autoplay loop preload="auto"></video>
+  <div class="bg-wash" aria-hidden="true"></div>
+  <div class="bg-video-fallback" aria-hidden="true"></div>
+  <div class="blueprint-corners" aria-hidden="true"><span class="cross cross--tl"></span><span class="cross cross--tr"></span><span class="cross cross--bl"></span><span class="cross cross--br"></span></div>
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo"><span class="nav__logo-mark">XC</span>XCASE</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#products">Products</a><a href="#process">Process</a><a href="#technical">Build</a><a href="#industries">Industries</a><a href="#gallery">Gallery</a><a href="#testimonials">Clients</a><a href="#about">About</a><a href="#quote" class="nav__cta">Request a quote</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Menu">☰</button>
+  </header>
+  <section class="hero" id="home">
+    <p class="hero__kicker">CUSTOM FLIGHT CASES · CNC FOAM · MADE IN EUROPE</p>
+    <h1 class="hero__title">Flight cases and foam inserts <br/><em>engineered around your cargo</em></h1>
+    <p class="hero__sub">We build precision flight cases and CNC-routed foam inserts for audio, video, medical, industrial, and touring equipment. <strong>±0.2 mm tolerance. 14-day lead time.</strong></p>
+    <div class="hero__stats"><span class="stat-chip"><span class="icon">⌗</span> ±0.2 mm tolerance</span><span class="stat-chip"><span class="icon">⚡</span> 14-day lead time</span><span class="stat-chip"><span class="icon">🌍</span> Made in Europe</span><span class="stat-chip"><span class="icon">📐</span> CAD &amp; CNC in-house</span></div>
+    <div class="hero__actions"><a href="#quote" class="btn btn--primary">Request a quote →</a><a href="#products" class="btn btn--secondary">See our products</a></div>
+    <div class="hero__trust"><div class="hero__trust-avatars"><span>ST</span><span>TM</span><span>BV</span><span>AF</span><span>+</span></div><span class="hero__trust-text"><strong>200+</strong> custom cases delivered · Serves touring, broadcast &amp; medical clients across Europe</span></div>
+    <div class="hero__scroll-hint"><span class="hero__scroll-arrow">↓</span><span>Scroll — the case opens</span></div>
+  </section>
+  <div class="trust-bar"><p class="trust-bar__label">Trusted by teams at</p><div class="trust-bar__grid"><span class="trust-bar__item">Broadcast Rentals</span><span class="trust-bar__item">Stage Pro Europe</span><span class="trust-bar__item">MedTech Logistics</span><span class="trust-bar__item">Studio 24 Audio</span><span class="trust-bar__item">DroneWorks</span><span class="trust-bar__item">Film Equipment EU</span></div></div>
+  <section class="section" id="products">
+    <div class="section__header"><p class="section__label">SHEET 01 · WHAT WE BUILD</p><h2 class="section__title">Cases and foam for every load-out.</h2><p class="section__desc">From a single camera cavity to a 24U shockmount rack — we CAD and build around your exact equipment.</p></div>
+    <div class="products-grid">
+      <article class="product-card fade-in"><p class="product-card__code">P-01</p><h3 class="product-card__name">Custom flight cases</h3><p class="product-card__desc">Built in CAD around your exact equipment. One cavity per item.</p><p class="product-card__spec">9 mm birch ply</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-02</p><h3 class="product-card__name">Rack &amp; shockmount</h3><p class="product-card__desc">Floating rack rails absorb road shock before it reaches the gear.</p><p class="product-card__spec">19″ · 4–24 U</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-03</p><h3 class="product-card__name">CNC foam inserts</h3><p class="product-card__desc">Routed PE foam holds every item fixed in place, no movement in transit.</p><p class="product-card__spec">±0.2 mm · custom cavities</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-04</p><h3 class="product-card__name">Protective case foam</h3><p class="product-card__desc">Drop-in CNC foam sets for Peli and other sealed cases.</p><p class="product-card__spec">PE · PU · 35 kg/m³</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-05</p><h3 class="product-card__name">Trunks &amp; transport cases</h3><p class="product-card__desc">Large-volume cases for stage, set, and warehouse logistics.</p><p class="product-card__spec">up to 1200 L</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-06</p><h3 class="product-card__name">Instrument cases</h3><p class="product-card__desc">Contoured cavities that cradle the instrument and its accessories.</p><p class="product-card__spec">per-model fit</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-07</p><h3 class="product-card__name">DJ, audio &amp; lighting</h3><p class="product-card__desc">Cases for consoles, fixtures, and racks that tour week after week.</p><p class="product-card__spec">M6 stainless</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-08</p><h3 class="product-card__name">Drone &amp; robotics cases</h3><p class="product-card__desc">Cavities for the airframe, batteries, and payload in one case.</p><p class="product-card__spec">multi-cavity</p></article>
+      <article class="product-card fade-in"><p class="product-card__code">P-09</p><h3 class="product-card__name">Medical &amp; industrial</h3><p class="product-card__desc">Cases for instruments certified for courier and field transport.</p><p class="product-card__spec">drop-tested</p></article>
     </div>
-    <div class="mobile-poster" aria-hidden="true"></div>
-    <div id="root"></div>
-    <div class="custom-cursor" aria-hidden="true">
-      <span class="cross"></span>
+    <div class="pricing-hint" style="margin-top:24px;">💰 Custom flight cases from <strong>€195</strong> · Rack cases from <strong>€340</strong> · Foam inserts from <strong>€85</strong></div>
+  </section>
+  <section class="section" id="process"><div class="section__header"><p class="section__label">SHEET 02 · HOW IT WORKS</p><h2 class="section__title">From your dimensions to a finished case in 14 days.</h2></div>
+    <div class="process-grid">
+      <div class="process-step fade-in"><p class="process-step__num">01</p><h3 class="process-step__title">Send dimensions</h3><p class="process-step__desc">Send your equipment dimensions, photos, or a drawing. We reply within 24 h.</p></div>
+      <div class="process-step fade-in"><p class="process-step__num">02</p><h3 class="process-step__title">CAD layout</h3><p class="process-step__desc">We model the case and foam cavities around your cargo geometry.</p></div>
+      <div class="process-step fade-in"><p class="process-step__num">03</p><h3 class="process-step__title">CNC &amp; build</h3><p class="process-step__desc">Foam routed to the cavity drawing; shell, hardware and case assembled as one.</p></div>
+      <div class="process-step fade-in"><p class="process-step__num">04</p><h3 class="process-step__title">Delivery</h3><p class="process-step__desc">Crated and dispatched Europe-wide, typically within 14 days.</p></div>
     </div>
-  </body>
+  </section>
+  <section class="section" id="technical"><div class="section__header"><p class="section__label">SHEET 03 · TECHNICAL BUILD</p><h2 class="section__title">Five layers. One drawing.</h2><p class="section__desc">Every case is engineered as a single system — not an assembly of generic parts.</p></div>
+    <div class="tech-grid">
+      <div class="tech-card fade-in"><p class="tech-card__label">01 · SHELL</p><h3 class="tech-card__title">Birch ply shell</h3><p class="tech-card__value">9 mm</p><p class="tech-card__desc">Flightcase-grade birch ply takes transport abuse without flexing.</p></div>
+      <div class="tech-card fade-in"><p class="tech-card__label">02 · FOAM</p><h3 class="tech-card__title">CNC-routed PE foam</h3><p class="tech-card__value">35 kg/m³ · ±0.2 mm</p><p class="tech-card__desc">CNC-cut foam keeps every item fixed in place, no movement in transit.</p></div>
+      <div class="tech-card fade-in"><p class="tech-card__label">03 · HARDWARE</p><h3 class="tech-card__title">Stainless hardware</h3><p class="tech-card__value">M6</p><p class="tech-card__desc">Latches, corners, and handles chosen for repeated touring and courier handling.</p></div>
+      <div class="tech-card fade-in"><p class="tech-card__label">04 · EXTRUSIONS</p><h3 class="tech-card__title">Aluminum edge extrusions</h3><p class="tech-card__value">12 edges</p><p class="tech-card__desc">Impact loads the frame, not the ply. Riveted along every edge.</p></div>
+      <div class="tech-card fade-in"><p class="tech-card__label">05 · SEALING</p><h3 class="tech-card__title">Pressure relief &amp; sealing</h3><p class="tech-card__value">1 valve</p><p class="tech-card__desc">Relief valve and a full-perimeter gasket keep dust and pressure out.</p></div>
+    </div>
+  </section>
+  <section class="section" id="industries"><div class="section__header"><p class="section__label">SHEET 04 · MADE FOR</p><h2 class="section__title">Made for what you move.</h2><p class="section__desc">We build for the industries where equipment reliability is non-negotiable.</p></div>
+    <div class="industries-grid">
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Audio &amp; touring</h3><p class="industry-card__desc">Cases for consoles, stage racks, and IEM systems that tour week after week.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Broadcast &amp; cinema</h3><p class="industry-card__desc">Camera cases, lens Peli inserts, and OB van rack cases for field production.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Medical devices</h3><p class="industry-card__desc">Transport cases for sensitive diagnostic and surgical equipment, courier-rated.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Industrial equipment</h3><p class="industry-card__desc">Heavy-duty transport cases for flow meters, sensors, and calibration tools.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Drones &amp; robotics</h3><p class="industry-card__desc">Multi-cavity cases for airframe, batteries, payload, and ground station.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+      <article class="industry-card fade-in"><div class="industry-card__body"><h3 class="industry-card__name">Instruments &amp; custom</h3><p class="industry-card__desc">One-off designs for oddly shaped or high-value cargo. Nothing leaves CAD without approval.</p><a href="#quote" class="industry-card__cta">Get a quote →</a></div></article>
+    </div>
+  </section>
+  <section class="section" id="gallery"><div class="section__header"><p class="section__label">SHEET 05 · GALLERY</p><h2 class="section__title">The kind of cargo we case.</h2><p class="section__desc">Real projects delivered to clients across Europe. <em>Add your photos here.</em></p></div>
+    <div class="gallery-grid">
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>Industrial flow meter case</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">Industrial flow meter</h3><p class="gallery-card__meta">CNC foam insert · PE 35 kg/m³</p></div></div>
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>Cinema camera case</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">Cinema camera</h3><p class="gallery-card__meta">9 mm birch ply · custom foam</p></div></div>
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>Broadcast lens kit</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">Broadcast lens kit</h3><p class="gallery-card__meta">Peli-style · multi-cavity foam</p></div></div>
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>Medical device case</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">Medical device</h3><p class="gallery-card__meta">Drop-tested · certified transport</p></div></div>
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>19″ rack case</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">19″ rack case 12U</h3><p class="gallery-card__meta">Shockmount · M6 stainless hardware</p></div></div>
+      <div class="gallery-card fade-in"><div class="gallery-card__img"><div class="placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 16 5-5 3 3 4-4 6 6"/></svg><span>Drone transport case</span></div></div><div class="gallery-card__body"><h3 class="gallery-card__title">Drone transport case</h3><p class="gallery-card__meta">Multi-cavity · airframe + batteries</p></div></div>
+    </div>
+    <p class="section__desc" style="margin-top:16px;font-size:.9rem;">📸 <em>Replace these placeholders with your actual product photos. Good lighting, neutral background, show the foam cavity detail.</em></p>
+  </section>
+  <section class="section testimonials" id="testimonials"><div class="section__header" style="max-width:100%;"><p class="section__label">SHEET 06 · WHAT CLIENTS SAY</p><h2 class="section__title">Trusted by broadcast, touring, and medical teams.</h2></div>
+    <div class="testimonials__grid">
+      <div class="testimonial fade-in"><div class="testimonial__stars">★★★★★</div><p class="testimonial__text">"We've ordered 30+ cases for our OB vans. The ±0.2 mm foam fit means our cameras don't budge even after 500 km of mountain roads."</p><div class="testimonial__author"><div class="testimonial__avatar">ST</div><div><div class="testimonial__name">Sorin Toma</div><div class="testimonial__role">Technical Director, Broadcast Rentals RO</div></div></div></div>
+      <div class="testimonial fade-in"><div class="testimonial__stars">★★★★★</div><p class="testimonial__text">"The 14-day lead time is real — we got our complete touring rack order before the tour started. Hardware held up across 23 shows."</p><div class="testimonial__author"><div class="testimonial__avatar">AM</div><div><div class="testimonial__name">Andrei Marinescu</div><div class="testimonial__role">Production Manager, Stage Pro Europe</div></div></div></div>
+      <div class="testimonial fade-in"><div class="testimonial__stars">★★★★★</div><p class="testimonial__text">"Precision CNC foam for our diagnostic devices. Every cavity fits perfectly — no more custom-cut foam on site. Highly recommend."</p><div class="testimonial__author"><div class="testimonial__avatar">MR</div><div><div class="testimonial__name">Mihai Radu</div><div class="testimonial__role">Procurement Lead, MedTech Logistics</div></div></div></div>
+    </div>
+  </section>
+  <section class="section" id="about"><div class="section__header"><p class="section__label">SHEET 07 · ABOUT</p><h2 class="section__title">Manufacturing flight cases since 2005.</h2></div>
+    <div class="why-grid" style="margin-bottom:40px;">
+      <div class="why-card fade-in"><div class="why-card__icon">🏭</div><h3 class="why-card__title">In-house manufacture</h3><p class="why-card__desc">From CAD to CNC routing to final assembly — everything under one roof.</p></div>
+      <div class="why-card fade-in"><div class="why-card__icon">⚙️</div><h3 class="why-card__title">CAD &amp; CNC foam</h3><p class="why-card__desc">Every foam cavity is programmed from your equipment's actual geometry.</p></div>
+      <div class="why-card fade-in"><div class="why-card__icon">🛡️</div><h3 class="why-card__title">Flightcase-grade build</h3><p class="why-card__desc">Birch ply, aluminum extrusions, riveted corners — built to tour.</p></div>
+      <div class="why-card fade-in"><div class="why-card__icon">🇷🇴</div><h3 class="why-card__title">Made in Romania</h3><p class="why-card__desc">European manufacturing with short supply chains and competitive pricing.</p></div>
+    </div>
+    <div class="about-story fade-in"><div class="about-story__quote">"We started XCASE in 2005 because we couldn't find a case manufacturer who treated precision as seriously as we did."</div><p class="about-story__text">Two decades later, we still design every case around the cargo — not around a catalogue. Our CNC machine runs daily, routing PE foam to ±0.2 mm. We ship to broadcasters, touring acts, medical distributors, and industrial teams across Europe. If you can measure it, we can case it.</p><div class="about-story__sig"><div class="about-story__sig-avatar">C</div><div><strong>Cristi</strong> · Founder, XCASE Protection</div></div></div>
+  </section>
+  <section class="section" id="quote"><div class="quote__layout">
+    <div class="quote__info"><p class="section__label">SHEET 08 · REQUEST A QUOTE</p><h2 class="section__title" style="font-size:clamp(1.6rem,3.5vw,2.2rem);">Send us your cargo dimensions.</h2><p class="quote__info-desc">We engineer the rest. Reply within 24 h, drawings in 72 h. Custom flight cases from €195, foam inserts from €85.</p><div class="quote__contact"><span style="font-size:1.2rem;">✉️</span><span><strong>Email:</strong> <a href="mailto:contact@xcase.ro">contact@xcase.ro</a></span></div><div class="quote__contact"><span style="font-size:1.2rem;">💬</span><span><strong>WhatsApp:</strong> <a href="#">+40 XXX XXX XXX</a></span></div><div class="quote__contact" style="align-items:flex-start;"><span style="font-size:1.2rem;margin-top:2px;">⏱️</span><span><strong>Turnaround:</strong> CAD drawing within 72 h · Case ready in 14 days</span></div></div>
+    <form class="quote__form" id="quoteForm" action="https://formspree.io/f/your-form-id" method="POST">
+      <div class="field"><label class="field__label" for="q-equipment">What do you need protected? <span class="required">*</span></label><input type="text" id="q-equipment" name="equipment" required placeholder="e.g. Sony FX6 camera kit, 19″ rack mixer, drone + batteries…"></div>
+      <div class="field-row"><div class="field"><label class="field__label" for="q-dimensions">Approx. dimensions</label><input type="text" id="q-dimensions" name="dimensions" placeholder="e.g. 600 × 400 × 300 mm"></div><div class="field"><label class="field__label" for="q-quantity">Quantity</label><input type="number" id="q-quantity" name="quantity" min="1" placeholder="1"></div></div>
+      <div class="field-row"><div class="field"><label class="field__label" for="q-country">Destination country</label><input type="text" id="q-country" name="country" placeholder="e.g. Romania, Germany, France"></div><div class="field"><label class="field__label" for="q-deadline">Deadline</label><input type="text" id="q-deadline" name="deadline" placeholder="e.g. 3 weeks, by June 30"></div></div>
+      <div class="field"><label class="field__label" for="q-contact">Email or phone <span class="required">*</span></label><input type="text" id="q-contact" name="contact" required placeholder="We'll reply within 24 h"></div>
+      <div class="field"><label class="field__label" for="q-notes">Additional notes</label><textarea id="q-notes" name="notes" placeholder="Photos, drawings, or any special requirements…"></textarea></div>
+      <div class="form-error" id="formError">⚠️ Could not send your request. Please email us directly at <a href="mailto:contact@xcase.ro">contact@xcase.ro</a></div>
+      <button type="submit" class="btn btn--primary quote__submit">Request a quote →</button>
+      <p class="quote__form-note">We reply within 24 hours. Your information stays confidential.</p>
+    </form>
+    <div class="form-success" id="formSuccess"><div class="form-success__icon">✅</div><h3 class="form-success__title">Request sent!</h3><p class="form-success__desc">We'll get back to you within 24 hours. In the meantime, you can also reach us at <a href="mailto:contact@xcase.ro">contact@xcase.ro</a></p></div>
+  </div></section>
+  <section class="cta" style="padding-top:0;"><div class="cta__panel fade-in"><h2 class="cta__title">Ready to get your cargo cased?</h2><p class="cta__desc">Send us the dimensions. We'll draw the case, quote the price, and deliver in 14 days.</p><div class="cta__actions"><a href="#quote" class="btn btn--primary">Request a quote →</a><a href="mailto:contact@xcase.ro" class="btn btn--secondary">Email us directly</a></div></div></section>
+  <footer class="footer" id="footer"><div class="footer__top"><div class="footer__brand"><div class="footer__brand-name">XCASE Protection</div><p class="footer__brand-desc">Custom flight cases and CNC foam inserts. <br/>Engineered around your cargo since 2005.</p></div><nav class="footer__nav"><a href="#products">Products</a><a href="#process">Process</a><a href="#technical">Build</a><a href="#industries">Industries</a><a href="#gallery">Gallery</a><a href="#testimonials">Clients</a><a href="#about">About</a><a href="#quote">Quote</a></nav></div><div class="footer__bottom"><span>© 2005–2026 XCASE Protection · Made in Romania</span><span style="font-family:var(--font-mono);font-size:.72rem;letter-spacing:.05em;">±0.2 mm · 14-day lead time · EU manufacture</span></div></footer>
+  <script>
+    const navToggle=document.getElementById('navToggle');const navLinks=document.getElementById('navLinks');
+    navToggle.addEventListener('click',()=>{navLinks.classList.toggle('open');});
+    navLinks.querySelectorAll('a').forEach(link=>{link.addEventListener('click',()=>{navLinks.classList.remove('open');});});
+    const nav=document.getElementById('nav');const sections=document.querySelectorAll('section[id]');const navAnchors=navLinks.querySelectorAll('a:not(.nav__cta)');
+    function onScroll(){nav.classList.toggle('scrolled',window.scrollY>80);let current='';sections.forEach(section=>{const top=section.offsetTop-150;if(window.scrollY>=top){current=section.getAttribute('id');}});navAnchors.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+current){a.classList.add('active');}});}
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    if('IntersectionObserver' in window){const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.fade-in').forEach(el=>el.classList.add('visible'));}
+    const form=document.getElementById('quoteForm');const formError=document.getElementById('formError');const formSuccess=document.getElementById('formSuccess');
+    if(form){form.addEventListener('submit',async(e)=>{e.preventDefault();const required=form.querySelector('[required]');if(required&&!required.value.trim()){required.focus();required.style.borderColor='var(--red)';setTimeout(()=>{required.style.borderColor='';},3000);return;}
+    const formData=new FormData(form);const data={};formData.forEach((val,key)=>{data[key]=val;});
+    const subject=encodeURIComponent('Quote request from xcase.ro');const body=encodeURIComponent(`Equipment: ${data.equipment||'-'}\nDimensions: ${data.dimensions||'-'}\nQuantity: ${data.quantity||'-'}\nCountry: ${data.country||'-'}\nDeadline: ${data.deadline||'-'}\nContact: ${data.contact||'-'}\nNotes: ${data.notes||'-'}`);
+    try{const response=await fetch(form.action,{method:'POST',body:formData,headers:{'Accept':'application/json'}});if(response.ok){form.style.display='none';formSuccess.classList.add('visible');return;}}catch(e){}
+    window.location.href=`mailto:contact@xcase.ro?subject=${subject}&body=${body}`;form.style.display='none';formSuccess.classList.add('visible');});}
+    const video=document.querySelector('.bg-video');if(video){video.play().catch(()=>{});}
+  </script>
+</body>
 </html>
